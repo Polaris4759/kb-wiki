@@ -15,13 +15,21 @@ Get-Content -path .\<chemin>\fichier.txt -Raw
 Get-Content .\fichier.txt | Select -First 1
 ```
 
-### Remplacer une chaine de caractère  
+### Rechercher une chaîne de caractère  
+```powershell
+Select-String -Pattern "toto" -Path "fichier.txt"
+Get-Content fichier.txt | Where-Object { $_ -match "toto" }
+```
+
+### Remplacer une chaîne de caractère  
 
 ```powershell
 # Remplace la chaine1 par la chaine2
 (Get-Content .\fichier.txt) -replace 'chaine1','chaine2'
 # Remplace la chaine1 par un retour chariot 
 (Get-Content .\fichier.txt) -replace 'chaine1','`r`n'
+# Remplace la chaine 1 par la chaine2 dans le fichier (Equivalent sed -i)  
+(Get-Content .\fichier.txt) -replace 'chaine1', 'chaine2' | Set-Content .\fichier.txt
 ```
 
 ### Inscrire le retour d'une commande dans un fichier  
