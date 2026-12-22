@@ -7,56 +7,57 @@
 ### Afficher le contenu d'un fichier  
 
 ```powershell
+# Equivalent cat -A fichier.txt
 Get-Content -path .\<chemin>\fichier.txt -Raw
 ```
 
 ### Afficher la première ligne d'un fichier  
 ```powershell
+# Eq. head -1 fichier.txt
 Get-Content .\fichier.txt | Select -First 1
 ```
 
 ### Rechercher une chaîne de caractère  
 ```powershell
+# Eq. grep toto fichier.txt
 Select-String -Pattern "toto" -Path "fichier.txt"
+# Idem avec Get-Content
 Get-Content fichier.txt | Where-Object { $_ -match "toto" }
 ```
 
 ### Remplacer une chaîne de caractère  
 
 ```powershell
+# Eq. sed 's/chaine1/chaine2/g' fichier.txt
 # Remplace la chaine1 par la chaine2
 (Get-Content .\fichier.txt) -replace 'chaine1','chaine2'
 # Remplace la chaine1 par un retour chariot 
 (Get-Content .\fichier.txt) -replace 'chaine1','`r`n'
+
+# Eq. sed -i 's/chaine1/chaine2/g' fichier.txt
 # Remplace la chaine 1 par la chaine2 dans le fichier (Equivalent sed -i)  
 (Get-Content .\fichier.txt) -replace 'chaine1', 'chaine2' | Set-Content .\fichier.txt
 ```
 
 ### Inscrire le retour d'une commande dans un fichier  
 ```powershell
+# Eq. [ ... ] > fichier.txt
 [...] | Set-Content fichier.txt
 ```
 
-### Remplacer une chaine de caractères  
-
-```powershell
-# Remplace toto par titi (N'affecte que le texte afficher dans le terminal)
-(Get-Content -path .\<chemin>\fichier.txt -Raw) -replace 'toto','titi'
-# Remplace toto par titi dans le fichier
-(Get-Content -path .\<chemin>\fichier.txt -Raw) -replace 'toto','titi' | Set-Content -Path .\<chemin>\fichier.txt
-```
-
-## Chercher un dossier ou un fichier (équivalent du find)  
+## Chercher un dossier ou un fichier  
 
 ### Dossier  
 
 ```powershell
+# Eq. find <path> -type d -name "keyword"
 Get-ChildItem <path> -recurse | Where-Object {$_.PSIsContainer -eq $true -and $_.Name -match "keyword"}  
 ```
 
 ### Fichier  
 
 ```powershell
+# Eq. find <path> -type f -name "keyword"
 Get-ChildItem <path> -recurse | Where-Object {$_.Name -match "keyword"}  
 ```
 
